@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modern Registration Form V2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Material+Icons&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6366f1", // Modern Indigo
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        @tailwind base;
+        @tailwind components;
+        @tailwind utilities;
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .form-checkbox, .form-radio {
+            @apply rounded border-gray-300 text-primary focus:ring-primary;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex items-center justify-center p-6 transition-colors duration-300">
+<div class="max-w-4xl w-full bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+<div class="px-8 py-6 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+<div>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white">Registration Profile</h1>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Please fill in your details to create an account.</p>
+</div>
+<button class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons">dark_mode</span>
+</button>
+</div>
+<form action="#" class="p-8" method="POST">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="name">Full Name</label>
+<div class="relative">
+<span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">person</span>
+<input class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:text-white transition-all outline-none" id="name" name="name" placeholder="UPPER CASE" required="" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="contact">Contact Number</label>
+<div class="relative">
+<span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">call</span>
+<input class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:text-white transition-all outline-none" id="contact" name="contact" placeholder="1234567890" required="" type="tel"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Gender</label>
+<div class="flex items-center space-x-6 py-3">
+<label class="flex items-center cursor-pointer group">
+<input class="w-5 h-5 text-primary border-slate-300 focus:ring-primary dark:bg-slate-900 dark:border-slate-700" name="gender" type="radio" value="M"/>
+<span class="ml-2 text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">Male (M)</span>
+</label>
+<label class="flex items-center cursor-pointer group">
+<input class="w-5 h-5 text-primary border-slate-300 focus:ring-primary dark:bg-slate-900 dark:border-slate-700" name="gender" type="radio" value="F"/>
+<span class="ml-2 text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">Female (F)</span>
+</label>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="qualification">Highest Qualification</label>
+<div class="relative">
+<span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">school</span>
+<select class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:text-white transition-all outline-none appearance-none" id="qualification" name="qualification">
+<option value="na">NOT APPLICABLE</option>
+<option value="high-school">High School</option>
+<option value="bachelors">Bachelor's Degree</option>
+<option value="masters">Master's Degree</option>
+<option value="phd">PhD</option>
+</select>
+<span class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="md:col-span-2 space-y-3">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Languages Known</label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg">
+<label class="flex items-center space-x-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary dark:bg-slate-800 dark:border-slate-700" name="languages" type="checkbox" value="english"/>
+<span class="text-sm text-slate-600 dark:text-slate-300 uppercase font-medium">English</span>
+</label>
+<label class="flex items-center space-x-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary dark:bg-slate-800 dark:border-slate-700" name="languages" type="checkbox" value="hindi"/>
+<span class="text-sm text-slate-600 dark:text-slate-300 uppercase font-medium">Hindi</span>
+</label>
+<label class="flex items-center space-x-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary dark:bg-slate-800 dark:border-slate-700" name="languages" type="checkbox" value="telugu"/>
+<span class="text-sm text-slate-600 dark:text-slate-300 uppercase font-medium">Telugu</span>
+</label>
+<label class="flex items-center space-x-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary dark:bg-slate-800 dark:border-slate-700" name="languages" type="checkbox" value="kannada"/>
+<span class="text-sm text-slate-600 dark:text-slate-300 uppercase font-medium">Kannada</span>
+</label>
+</div>
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="address">Address</label>
+<div class="relative">
+<span class="material-icons absolute left-3 top-4 text-slate-400 text-xl">location_on</span>
+<textarea class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:text-white transition-all outline-none resize-none" id="address" name="address" placeholder="Enter your full residential address..." rows="4"></textarea>
+</div>
+</div>
+</div>
+<div class="mt-10 flex flex-col sm:flex-row justify-end space-y-3 sm:space-y-0 sm:space-x-4">
+<button class="px-8 py-3 text-sm font-bold text-slate-600 dark:text-slate-300 bg-transparent border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-all focus:ring-2 focus:ring-slate-300" type="reset">
+                    RESET
+                </button>
+<button class="px-10 py-3 text-sm font-bold text-white bg-primary hover:bg-indigo-700 rounded-lg shadow-lg shadow-primary/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-slate-800" type="submit">
+                    SUBMIT
+                </button>
+</div>
+<p class="text-center mt-8 text-slate-500 dark:text-slate-400 text-sm">
+                Already have an account?
+                <a class="text-primary font-bold hover:underline" href="login.html">Sign in here</a>
+            </p>
+</form>
+</div>
+
+</body></html>

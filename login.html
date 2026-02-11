@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Modern Web Login Page</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#141414",
+                        "background-light": "#f7f7f7",
+                        "background-dark": "#191919",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+
+        .checkbox-custom {
+            --checkbox-tick-svg: url('data:image/svg+xml,%3csvg viewBox=%270 0 16 16%27 fill=%27white%27 xmlns=%27http://www.w3.org/2000/svg%27%3e%3cpath d=%27M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z%27/%3e%3c/svg%3e');
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex items-center justify-center font-display">
+    <!-- Main Container -->
+    <div class="flex h-screen w-full overflow-hidden bg-white dark:bg-background-dark">
+        <!-- Left Side: Visual/Hero (Visible on Desktop) -->
+        <div class="hidden lg:flex lg:w-1/2 relative flex-col justify-between p-12 text-white overflow-hidden">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <div class="w-full h-full bg-center bg-no-repeat bg-cover"
+                    data-alt="Modern dark atmospheric geometric pattern background"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCu6ct8s9kDTYYW26fAVCxTEZt_o4yEu2Hzf35cA9tlt3x7o3OraHxgoW83QAuXXkCGcsCKND3Y4h59ES9h8WoVbXAVvxnV5vf_OlSVyQk5cL-l3B48MUvcNhH09oj7LOVNVTm3b5-J-xZsKr3YoFrj_QW8TJyVTuaPjONe2DIeIFqArtqu7WroCAVMVCfg37d8b3MHTcz7NpdDFDUrzLdlO3qzEuF4-d8BrIkIuYCopwI3dotHtXS9SdxXy5FgOz0zzfOOl0VeGfxr");'>
+                </div>
+                <!-- Overlay for readability -->
+                <div class="absolute inset-0 bg-primary/40 backdrop-blur-sm"></div>
+            </div>
+            <!-- Content on Image -->
+            <div class="relative z-10">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-white rounded flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-xl">deployed_code</span>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight">NexusFlow</span>
+                </div>
+            </div>
+            <div class="relative z-10 max-w-md">
+                <h2 class="text-4xl font-bold leading-tight mb-4">The next generation of workflow management.</h2>
+                <p class="text-white/80 text-lg">Join thousands of professionals who streamline their daily tasks with
+                    our intelligent platform.</p>
+            </div>
+            <div class="relative z-10">
+                <p class="text-sm text-white/60">© 2024 NexusFlow Inc. All rights reserved.</p>
+            </div>
+        </div>
+        <!-- Right Side: Login Form -->
+        <div
+            class="w-full lg:w-1/2 flex flex-col items-center justify-center p-8 md:p-16 lg:p-24 bg-white dark:bg-background-dark overflow-y-auto">
+            <div class="w-full max-w-[440px]">
+                <!-- Hero Section Header -->
+                <div class="mb-10">
+                    <h1 class="text-primary dark:text-white text-3xl font-extrabold tracking-tight mb-2">Welcome back
+                    </h1>
+                    <p class="text-neutral-500 dark:text-neutral-400">Please enter your details to sign in.</p>
+                </div>
+                <!-- Form -->
+                <form class="flex flex-col gap-5" id="loginForm">
+                    <!-- TextField: Email -->
+                    <div class="flex flex-col w-full">
+                        <label class="text-primary dark:text-white text-sm font-semibold leading-normal pb-2">Email
+                            Address</label>
+                        <input id="email"
+                            class="form-input w-full rounded-lg text-primary dark:text-white border border-neutral-200 dark:border-neutral-700 bg-transparent focus:ring-2 focus:ring-primary focus:border-primary h-12 px-4 text-base font-normal placeholder:text-neutral-400"
+                            placeholder="name@company.com" required="" type="email" />
+                    </div>
+                    <!-- TextField: Password -->
+                    <div class="flex flex-col w-full">
+                        <label
+                            class="text-primary dark:text-white text-sm font-semibold leading-normal pb-2">Password</label>
+                        <div class="relative flex items-center">
+                            <input id="password"
+                                class="form-input w-full rounded-lg text-primary dark:text-white border border-neutral-200 dark:border-neutral-700 bg-transparent focus:ring-2 focus:ring-primary focus:border-primary h-12 pl-4 pr-12 text-base font-normal placeholder:text-neutral-400"
+                                placeholder="••••••••" required="" type="password" />
+                            <button
+                                class="absolute right-4 text-neutral-400 hover:text-primary dark:hover:text-white flex items-center"
+                                type="button">
+                                <span class="material-symbols-outlined text-xl">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Checklist & Forgot Password -->
+                    <div class="flex items-center justify-between py-1">
+                        <label class="flex items-center gap-2 cursor-pointer group">
+                            <input
+                                class="checkbox-custom h-5 w-5 rounded border-neutral-300 dark:border-neutral-700 bg-transparent text-primary focus:ring-0 focus:ring-offset-0 transition-all checked:bg-primary"
+                                type="checkbox" />
+                            <span class="text-primary dark:text-white text-sm font-medium">Remember for 30 days</span>
+                        </label>
+                        <a class="text-primary dark:text-white text-sm font-semibold hover:underline" href="#">Forgot
+                            password?</a>
+                    </div>
+                    <!-- Sign In Button -->
+                    <button
+                        class="flex w-full cursor-pointer items-center justify-center rounded-lg h-12 bg-primary dark:bg-white dark:text-primary text-white text-base font-bold transition-all hover:bg-neutral-800 dark:hover:bg-neutral-200 mt-2"
+                        type="submit">
+                        Sign In
+                    </button>
+                </form>
+                <!-- Divider -->
+                <div class="relative my-8">
+                    <div class="absolute inset-0 flex items-center">
+                        <span class="w-full border-t border-neutral-200 dark:border-neutral-800"></span>
+                    </div>
+                    <div class="relative flex justify-center text-xs uppercase">
+                        <span class="bg-white dark:bg-background-dark px-2 text-neutral-500">Or continue with</span>
+                    </div>
+                </div>
+                <!-- Social Logins -->
+                <div class="grid grid-cols-2 gap-4">
+                    <button
+                        class="flex items-center justify-center gap-2 rounded-lg border border-neutral-200 dark:border-neutral-800 h-11 px-4 text-sm font-semibold text-primary dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">
+                        <img alt="Google" class="w-5 h-5" data-alt="Google logo icon"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC_qFfY4i2y0TrUJbzzqqrleMOOlJ87IMTW8OhKLYop417WKU7DGc68Rtt5Zhi26s7uii0xkogQP7cFFu7rjKbo5-SNI4Rh54er0x64TjzLmg3GYMA16MgAQZSjYIVyBV5V3N8yiOA5fvlH8lOufbVnhXBWxsTP7J1jDOH_R3rrHJEi1AdP9_OYTK3-RNevOlqoSzpq6QFdUmvdntGUnouFji07Qo7brt-UyDcfJXIACdmA9YIx6ZmktKQKKzDIKXz-egcameGmPC8" />
+                        Google
+                    </button>
+                    <button
+                        class="flex items-center justify-center gap-2 rounded-lg border border-neutral-200 dark:border-neutral-800 h-11 px-4 text-sm font-semibold text-primary dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">
+                        <img alt="Microsoft" class="w-5 h-5" data-alt="Microsoft logo icon"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA66G9UpjxyeBcvnQHYfWnlKu-uj97yPZ4v5GWesmvEoItEj42yJE1dF6yfF0gM-Yty0L27Wc3voAAvvNJNC1GLzVvWQmTKjdOeNfANt8vRSNhd33WRjOS-03e19B7R015bh2NjbdrZeMYAkkHoK_k7Vvwhty_I0cJ0twroMCmKsScICKyFxMJsqbD5VCKgP0qpWLrrTTlL2wmyNOtolJoOL5950Km1z3L1xfK_wCpkOAh-8FiA4nrepHQzAijWY0Add2QnLVHH4zl4" />
+                        Microsoft
+                    </button>
+                </div>
+                <!-- Footer Link -->
+                <p class="text-center mt-10 text-neutral-500 text-sm">
+                    Don't have an account?
+                    <a class="text-primary dark:text-white font-bold hover:underline" href="application.html">Sign up for free</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // User data from users.json
+            const users = [
+                {
+                    "id": 1,
+                    "email": "admin@company.com",
+                    "password": "admin123",
+                    "name": "Admin User",
+                    "role": "admin"
+                },
+                {
+                    "id": 2,
+                    "email": "user@company.com",
+                    "password": "user123",
+                    "name": "Regular User",
+                    "role": "user"
+                },
+                {
+                    "id": 3,
+                    "email": "bvsnivaschowdary@gmail.com",
+                    "password": "nivas123",
+                    "name": "B V S Nivas Chowdary",
+                    "role": "user"
+                }
+            ];
+
+            const loginForm = document.getElementById('loginForm');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const togglePasswordBtn = passwordInput.nextElementSibling;
+
+            // Toggle Password Visibility
+            if (togglePasswordBtn) {
+                togglePasswordBtn.addEventListener('click', function () {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+
+                    const icon = this.querySelector('span');
+                    if (icon) {
+                        icon.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+                    }
+                });
+            }
+
+            // Handle Login Submission
+            loginForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const email = emailInput.value;
+                const password = passwordInput.value;
+
+                if (!email || !password) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+
+                const user = users.find(u => u.email === email && u.password === password);
+
+                if (user) {
+                    // Store user info if needed by application page (optional)
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+
+                    // Redirect to application page
+                    window.location.href = 'application.html';
+                } else {
+                    alert('Invalid email or password. Please try again.');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
